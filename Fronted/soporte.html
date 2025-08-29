@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soporte - MoviTour</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: url('./Imagenes/playa-dia.jpg') no-repeat center center fixed;
+      background-size: cover;
+      transition: background 0.5s ease-in-out;
+    }
+    body.dark {
+      background: url('./Imagenes/playa-noche.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+  </style>
+</head>
+<body class="text-white flex items-center justify-center h-screen">
+
+  <div class="bg-blue-800 bg-opacity-80 p-8 rounded-2xl shadow-xl w-96 text-center">
+    <h1 class="text-2xl font-bold mb-4">Soporte</h1>
+    <form id="soporteForm">
+      <input type="text" id="nombre" placeholder="Nombre completo" class="w-full mb-3 px-3 py-2 rounded text-black" required>
+      <input type="email" id="email" placeholder="Correo electrónico" class="w-full mb-3 px-3 py-2 rounded text-black" required>
+      <textarea id="mensaje" placeholder="Describe tu problema" class="w-full mb-3 px-3 py-2 rounded text-black" required></textarea>
+      <button type="submit" class="w-full bg-yellow-400 hover:bg-yellow-500 text-black py-2 rounded font-bold">Enviar</button>
+    </form>
+    <p id="responseMessage" class="mt-4 text-sm"></p>
+  </div>
+
+  <script>
+    // Manejar el envío del formulario de soporte
+    document.getElementById('soporteForm').addEventListener('submit', async (event) => {
+      event.preventDefault(); // Prevenir el envío por defecto del formulario
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      try {
+        const response = await fetch('http://localhost:3000/api/soporte', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ nombre, email, mensaje })
+        });
+
+        const data = await response.json();
+        document.getElementById('responseMessage').textContent = data.message || 'Mensaje enviado con éxito.';
+        document.getElementById('soporteForm').reset(); // Limpiar el formulario
+      } catch (error) {
+        console.error('Error al enviar el mensaje:', error);
+        document.getElementById('responseMessage').textContent = 'Error al enviar el mensaje. Inténtalo de nuevo más tarde.';
+      }
+    });
+  </script>
+
+</body>
+</html>

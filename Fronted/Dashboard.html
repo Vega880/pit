@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movitour - Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: url('./Imagenes/playa-dia.jpg') no-repeat center center fixed;
+      background-size: cover;
+      transition: background 0.5s ease-in-out;
+    }
+    body.dark {
+      background: url('./Imagenes/playa-noche.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+  </style>
+</head>
+<body class="text-white min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-800 bg-opacity-90 p-4 flex justify-between items-center shadow-lg">
+    <div class="flex items-center gap-2">
+      <img src="./Imagenes/Modelo logo.png" alt="Logo Movitour" class="w-10 h-10 object-contain">
+      <span class="text-2xl font-bold">Movitour - Dashboard</span>
+    </div>
+    <button id="darkModeToggle" class="bg-yellow-400 hover:bg-yellow-500 text-black px-3 py-1 rounded">
+      🌙/☀️
+    </button>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 p-8">
+    <h1 class="text-3xl font-bold text-center mb-6">Panel de Control</h1>
+    
+    <!-- Tarjetas de estadísticas -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-blue-800 bg-opacity-90 p-6 rounded-2xl shadow-lg">
+        <h2 class="text-xl font-bold">Usuarios</h2>
+        <p class="text-2xl">150</p>
+      </div>
+      <div class="bg-blue-800 bg-opacity-90 p-6 rounded-2xl shadow-lg">
+        <h2 class="text-xl font-bold">Reservas</h2>
+        <p class="text-2xl">45</p>
+      </div>
+      <div class="bg-blue-800 bg-opacity-90 p-6 rounded-2xl shadow-lg">
+        <h2 class="text-xl font-bold">Ingresos</h2>
+        <p class="text-2xl">$3.200.000</p>
+      </div>
+    </div>
+    
+    <!-- Tabla -->
+    <div class="mt-8 bg-blue-800 bg-opacity-90 rounded-2xl shadow-lg p-6">
+      <h2 class="text-2xl font-bold mb-4">Últimos Registros</h2>
+      <table class="w-full text-left">
+        <thead>
+          <tr class="bg-yellow-400 text-black">
+            <th class="p-2">ID</th>
+            <th class="p-2">Usuario</th>
+            <th class="p-2">Destino</th>
+            <th class="p-2">Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-gray-300">
+            <td class="p-2">1</td>
+            <td class="p-2">Carlos</td>
+            <td class="p-2">Cartagena</td>
+            <td class="p-2">2025-08-20</td>
+          </tr>
+          <tr class="border-b border-gray-300">
+            <td class="p-2">2</td>
+            <td class="p-2">María</td>
+            <td class="p-2">Santa Marta</td>
+            <td class="p-2">2025-08-21</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-800 bg-opacity-90 p-4 text-center">
+    <p>&copy; 2025 Movitour. Dashboard. Todos los derechos reservados.</p>
+  </footer>
+
+<script>
+  // Dark mode toggle
+  document.getElementById("darkModeToggle").addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+  });
+
+  // Función para cargar reservas desde el endpoint
+  async function cargarReservas() {
+    try {
+      const response = await fetch('http://localhost:3000/api/reservas');
+      const data = await response.json();
+
+      const tbody = document.querySelector('table tbody');
+      tbody.innerHTML = ''; // Limpiar tabla antes de llenar
+
+      data.forEach(reserva => {
+        const tr = document.createElement('tr');
+        tr.classList.add('border-b', 'border-gray-300');
+        tr.innerHTML = `
+          <td class="p-2">${reserva.id}</td>
+          <td class="p-2">${reserva.usuario}</td>
+          <td class="p-2">${reserva.destino}</td>
+          <td class="p-2">${reserva.fecha}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+    } catch (error) {
+      console.error('Error al cargar reservas:', error);
+    }
+  }
+
+  // Llamar la función al cargar la página
+  window.addEventListener('DOMContentLoaded', cargarReservas);
+</script>
+
+</body>
+</html>
